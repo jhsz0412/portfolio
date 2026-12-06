@@ -1,65 +1,33 @@
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/index"
-import { ModeToggle } from "@/components/mode-toggle"
-import { AboutTab } from "./about-tab"
-import { ProjectsTab } from "./projects-tab"
-import { SkillsTab } from "./skills-tab"
-import { ContactTab } from "./contact-tab"
-import { Separator } from "@base-ui/react"
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { ScrollToTop } from "@/components/common/scroll-to-top";
+import { HeroSection } from "@/sections/hero-section";
+import { AboutSection } from "@/sections/about-section";
+import { ServicesSection } from "@/sections/services-section";
+import { ProjectsSection } from "@/sections/projects-section";
+import { TechStackSection } from "@/sections/tech-stack-section";
+import { HireMeSection } from "@/sections/hire-me-section";
 
 export default function Home() {
-
   return (
-    <main className="relative flex min-h-screen justify-center px-4 py-8 sm:px-6 sm:py-12">
-      <Tabs defaultValue="about" className="w-full max-w-4xl">
-      <div className="sticky top-0 z-10 flex justify-center bg-background/10 py-2 backdrop-blur">
-        <TabsList variant="line">
-          <TabsTrigger value="about" className="px-2 text-xs sm:px-4 sm:text-sm">
-            Home
-          </TabsTrigger>
-          <TabsTrigger value="projects" className="px-2 text-xs sm:px-4 sm:text-sm">
-            Projects
-          </TabsTrigger>
-          <TabsTrigger value="skills" className="px-2 text-xs sm:px-4 sm:text-sm">
-            Skills
-          </TabsTrigger>
-          <TabsTrigger value="contact" className="px-2 text-xs sm:px-4 sm:text-sm">
-            Contact
-          </TabsTrigger>
-        </TabsList>
-        <div className="absolute right-4">
-        <ModeToggle />
-      </div>
-      </div> 
+    <div className="site-shell">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
 
-        <Separator className="my-3" />
+      <SiteHeader />
 
-        {/* ABOUT */}
-        <TabsContent value="about">
-          <AboutTab />
-        </TabsContent>
+      <main id="main-content" className="site-main">
+        <HeroSection />
+        <AboutSection />
+        <ServicesSection />
+        <ProjectsSection />
+        <TechStackSection />
+        <HireMeSection />
+      </main>
 
-        {/* PROJECTS */}
-        <TabsContent value="projects">
-          <ProjectsTab />
-        </TabsContent>
-
-        {/* SKILLS */}
-        <TabsContent value="skills">
-          <SkillsTab />
-        </TabsContent>
-
-        {/* CONTACT */}
-        <TabsContent value="contact">
-          <ContactTab />
-        </TabsContent>
-
-
-      </Tabs>
-    </main>
-  )
+      <SiteFooter />
+      <ScrollToTop />
+    </div>
+  );
 }
