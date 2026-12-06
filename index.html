@@ -1,10 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/me.ico" />
+    <link rel="icon" type="image/x-icon" href="%BASE_URL%me.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JHS - Portfolio</title>
+    <meta name="theme-color" content="#0b1020" />
+    <meta
+      name="description"
+      content="James Harold Saez — Technical Consultant and Full-Stack Developer building modern business applications, HRIS platforms, and custom web systems."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="James Harold Saez — Full-Stack Developer & Technical Consultant"
+    />
+    <meta
+      property="og:description"
+      content="Full-stack developer building practical business software: HRIS, inventory, POS, recruitment, and reporting systems."
+    />
+    <meta property="og:image" content="%BASE_URL%me.jpg" />
+    <title>James Harold Saez — Full-Stack Developer</title>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("portfolio-theme") || "dark"
+          var isDark =
+            theme === "system"
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              : theme === "dark"
+          var root = document.documentElement
+          root.classList.remove("dark", "light")
+          root.classList.add(isDark ? "dark" : "light")
+        } catch (error) {
+          document.documentElement.classList.add("dark")
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
