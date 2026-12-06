@@ -1,0 +1,33 @@
+import { asset } from "@/lib/asset"
+import { profile } from "@/data/profile"
+import { cn } from "@/lib/utils"
+
+type BrandProps = {
+  className?: string
+  onClick?: () => void
+}
+
+export function Brand({ className, onClick }: BrandProps) {
+  return (
+    <a
+      href="#home"
+      onClick={onClick}
+      className={cn("brand group", className)}
+      aria-label={`${profile.name} — back to top`}
+    >
+      <span className="brand-mark">
+        <img
+          src={asset("/me.jpg")}
+          alt=""
+          width={40}
+          height={40}
+          className="size-full object-cover"
+        />
+      </span>
+      <span className="brand-text">
+        <span className="brand-name">{profile.name}</span>
+        <span className="brand-role">{profile.shortRole}</span>
+      </span>
+    </a>
+  )
+}
