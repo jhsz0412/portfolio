@@ -30,23 +30,27 @@ export function TechStackSection() {
         description="A practical stack built around React, TypeScript, C#, and the supporting tools needed to design, integrate, deploy, and maintain production systems."
       />
 
-      <div className="logo-marquee" aria-hidden="true">
+      <div className="logo-marquee" aria-hidden="true" data-aos="fade-up">
         <div className="logo-marquee-track">
-          {[...marqueeTech, ...marqueeTech].map((name, index) => (
-            <span key={`${name}-${index}`} className="logo-marquee-item">
-              {iconHelper[name] && (
-                <img
-                  src={iconHelper[name]}
-                  alt=""
-                  decoding="async"
-                  className={cn(
-                    "size-5 object-contain",
-                    invertOnDark.has(name) && "dark:invert",
+          {Array.from({ length: 4 }, (_, copy) => (
+            <div className="logo-marquee-group" key={copy}>
+              {marqueeTech.map((name) => (
+                <span key={name} className="logo-marquee-item">
+                  {iconHelper[name] && (
+                    <img
+                      src={iconHelper[name]}
+                      alt=""
+                      decoding="async"
+                      className={cn(
+                        "size-5 object-contain",
+                        invertOnDark.has(name) && "dark:invert",
+                      )}
+                    />
                   )}
-                />
-              )}
-              {name}
-            </span>
+                  {name}
+                </span>
+              ))}
+            </div>
           ))}
         </div>
       </div>

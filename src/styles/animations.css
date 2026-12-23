@@ -39,8 +39,11 @@
 }
 
 @keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
   to {
-    transform: translateX(-50%);
+    transform: translateX(-25%);
   }
 }
 
@@ -56,8 +59,19 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .logo-marquee-track {
-    animation: none !important;
+}
+
+/*
+ * The tech-stack marquee is a core part of the design, so keep it running
+ * even when the OS asks for reduced motion. Everything else above stays
+ * reduced.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html .logo-marquee-track {
+    animation-name: marquee !important;
+    animation-duration: 42s !important;
+    animation-timing-function: linear !important;
+    animation-iteration-count: infinite !important;
   }
 }
 

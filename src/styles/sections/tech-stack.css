@@ -23,9 +23,16 @@
 .logo-marquee-track {
   display: flex;
   width: max-content;
-  gap: 2.5rem;
   animation: marquee 42s linear infinite;
   will-change: transform;
+}
+
+.logo-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
 }
 
 .logo-marquee:hover .logo-marquee-track {
