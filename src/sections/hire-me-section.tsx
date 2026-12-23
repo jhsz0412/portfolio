@@ -35,7 +35,7 @@ export function HireMeSection() {
       />
 
       <div className="hire-grid">
-        <div className="hire-copy">
+        <div className="hire-copy" data-aos="fade-up" data-aos-delay="100">
           <ul className="hire-points">
             {workingPoints.map(({ icon: Icon, text }) => (
               <li key={text}>

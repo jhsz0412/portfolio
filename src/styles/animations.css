@@ -56,17 +56,49 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-
   .logo-marquee-track {
     animation: none !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* AOS disables itself for reduced motion, so keep its targets visible. */
-  [data-aos] {
-    opacity: 1 !important;
+  /* Keep reveals as gentle fades without movement for reduced-motion users. */
+  html [data-aos][data-aos] {
     transform: none !important;
-    transition: none !important;
+    transition-duration: 0.6s !important;
+    transition-property: opacity !important;
+    transition-timing-function: ease-out !important;
   }
+}
+
+/* Keep scroll reveals subtle instead of AOS's 100px default travel. */
+html [data-aos="fade-up"][data-aos] {
+  transform: translate3d(0, 1.75rem, 0);
+}
+
+html [data-aos="fade-down"][data-aos] {
+  transform: translate3d(0, -1.75rem, 0);
+}
+
+html [data-aos="fade-right"][data-aos] {
+  transform: translate3d(-1.75rem, 0, 0);
+}
+
+html [data-aos="fade-left"][data-aos] {
+  transform: translate3d(1.75rem, 0, 0);
+}
+
+html [data-aos="zoom-in"][data-aos] {
+  transform: scale(0.92);
+}
+
+html [data-aos="fade-up"][data-aos].aos-animate,
+html [data-aos="fade-down"][data-aos].aos-animate,
+html [data-aos="fade-right"][data-aos].aos-animate,
+html [data-aos="fade-left"][data-aos].aos-animate {
+  transform: translate3d(0, 0, 0);
+}
+
+html [data-aos="zoom-in"][data-aos].aos-animate {
+  transform: scale(1);
 }

@@ -30,6 +30,8 @@ export function ProjectsSection() {
         />
         <a
           href="#hire-me"
+          data-aos="fade-up"
+          data-aos-delay="80"
           className={cn(
             buttonVariants({ variant: "outline", size: "lg" }),
             "h-10 shrink-0 gap-2 px-4 text-sm"
