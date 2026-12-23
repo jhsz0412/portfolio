@@ -4,28 +4,19 @@ import { SocialLinks } from "@/components/common/social-links";
 import { TechBadge } from "@/components/common/tech-badge";
 import { Typewriter } from "@/components/typewriter";
 import { buttonVariants } from "@/components/ui/button";
-import { education, experiences } from "@/data/experiences";
 import { profile } from "@/data/profile";
-import { projects } from "@/data/projects";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
 
 export function HeroSection() {
-  const graduationYear =
-    education[0]?.year.split(/[–-]/).pop()?.trim() ?? "2025";
-
-  const stats = [
-    { value: projects.length, label: "Featured projects" },
-    { value: experiences.length, label: "Professional roles" },
-    { value: graduationYear, label: "BSIT graduate" },
-  ];
-
   return (
     <Section id="home" className="hero" aria-labelledby="home-heading">
       <div className="hero-grid">
         <div className="hero-copy">
           <div className="hero-status" data-aos="fade-up">
-            <span className="hero-status-dot" aria-hidden="true" />
+            <span className="hero-status-indicator" aria-hidden="true">
+              <span className="hero-status-dot" />
+            </span>
             {profile.availability}
           </div>
 
@@ -48,7 +39,7 @@ export function HeroSection() {
           </p>
 
           <p className="hero-role-sub" data-aos="fade-up" data-aos-delay="150">
-            Technical Consultant · Freelance
+            · Freelance Web Developer
           </p>
 
           <p className="hero-summary" data-aos="fade-up" data-aos-delay="200">
@@ -90,15 +81,6 @@ export function HeroSection() {
           <div data-aos="fade-up" data-aos-delay="300">
             <SocialLinks className="hero-socials" />
           </div>
-
-          <div className="hero-stats" data-aos="fade-up" data-aos-delay="350">
-            {stats.map((stat) => (
-              <div key={stat.label} className="hero-stat">
-                <span className="hero-stat-value">{stat.value}</span>
-                <span className="hero-stat-label">{stat.label}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
         <div className="hero-visual" data-aos="fade-left" data-aos-delay="200">
@@ -115,7 +97,7 @@ export function HeroSection() {
             />
             <div className="hero-portrait-overlay" aria-hidden="true" />
             <div className="hero-portrait-caption">
-              <span className="hero-portrait-name">{profile.name}</span>
+              <span className="hero-portrait-name">Hello👋</span>
               <span className="hero-portrait-role">{profile.shortRole}</span>
             </div>
           </div>
@@ -137,9 +119,9 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="hero-scroll">
+      <div className="hero-scroll" data-aos="fade-up" data-aos-delay="350">
         <a href="#about">
-          Scroll to explore
+          Explore more about me
           <ArrowDown className="size-4" />
         </a>
       </div>

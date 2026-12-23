@@ -4,7 +4,7 @@ export const profile: Profile = {
   name: "James Harold Saez",
   firstName: "James Harold",
   lastName: "Saez",
-  shortRole: "Full-Stack Developer",
+  shortRole: "Full-Stack Developer | Technical Consultant",
   roles: [
     "Technical Consultant",
     "Full-Stack Developer",
