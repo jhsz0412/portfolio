@@ -1,11 +1,11 @@
-import { ArrowRight } from "lucide-react"
-import { navItems } from "@/data/navigation"
-import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { ArrowRight } from "lucide-react";
+import { navItems } from "@/data/navigation";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type DesktopNavProps = {
-  activeId: string
-}
+  activeId: string;
+};
 
 export function DesktopNav({ activeId }: DesktopNavProps) {
   return (
@@ -17,7 +17,7 @@ export function DesktopNav({ activeId }: DesktopNavProps) {
             href={`#${item.id}`}
             className={cn(
               buttonVariants({ size: "lg" }),
-              "ml-2 h-9 gap-2 px-4 text-xs"
+              "ml-2 h-9 gap-2 px-4 text-xs",
             )}
           >
             {item.label}
@@ -33,8 +33,8 @@ export function DesktopNav({ activeId }: DesktopNavProps) {
           >
             {item.label}
           </a>
-        )
+        ),
       )}
     </nav>
-  )
+  );
 }
