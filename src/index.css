@@ -10,6 +10,7 @@
 @import "./styles/components/site-footer.css";
 @import "./styles/components/section.css";
 @import "./styles/components/project-card.css";
+@import "./styles/components/cursor-glow.css";
 @import "./styles/sections/hero.css";
 @import "./styles/sections/about.css";
 @import "./styles/sections/services.css";
