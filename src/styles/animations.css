@@ -1,0 +1,149 @@
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mobile-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--success) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * The tech-stack marquee is a core part of the design, so keep it running
+ * even when the OS asks for reduced motion. Everything else above stays
+ * reduced.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html .logo-marquee-track {
+    animation-name: marquee !important;
+    animation-duration: 42s !important;
+    animation-timing-function: linear !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Keep reveals as gentle fades without movement for reduced-motion users. */
+  html [data-aos][data-aos] {
+    transform: none !important;
+    transition-duration: 0.6s !important;
+    transition-property: opacity !important;
+    transition-timing-function: ease-out !important;
+  }
+}
+
+@keyframes status-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-3px);
+  }
+  45% {
+    transform: translateY(0);
+  }
+  65% {
+    transform: translateY(-1.5px);
+  }
+  80% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes status-ping {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+/* Keep scroll reveals subtle instead of AOS's 100px default travel. */
+html [data-aos="fade-up"][data-aos] {
+  transform: translate3d(0, 1.75rem, 0);
+}
+
+html [data-aos="fade-down"][data-aos] {
+  transform: translate3d(0, -1.75rem, 0);
+}
+
+html [data-aos="fade-right"][data-aos] {
+  transform: translate3d(-1.75rem, 0, 0);
+}
+
+html [data-aos="fade-left"][data-aos] {
+  transform: translate3d(1.75rem, 0, 0);
+}
+
+html [data-aos="zoom-in"][data-aos] {
+  transform: scale(0.92);
+}
+
+html [data-aos="fade-up"][data-aos].aos-animate,
+html [data-aos="fade-down"][data-aos].aos-animate,
+html [data-aos="fade-right"][data-aos].aos-animate,
+html [data-aos="fade-left"][data-aos].aos-animate {
+  transform: translate3d(0, 0, 0);
+}
+
+html [data-aos="zoom-in"][data-aos].aos-animate {
+  transform: scale(1);
+}

@@ -1,9 +1,53 @@
 export const skillGroups = [
-  { title: "Frontend Development", items: ["React", "TypeScript", "Vite", "Tailwind CSS", "ShadCN", "Bootstrap5", "Material UI", "ESLint", "Prettier"] },
-  { title: "Backend Development", items: ["C#", "ASP.NET Core", "Node.js", "FastAPI", "PHP", "RestAPI", "WebSocket", "JWT", "MS SQL", "MySQL"] },
+  {
+    title: "Frontend Development",
+    items: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "ShadCN",
+      "Bootstrap5",
+      "Material UI",
+      "ESLint",
+      "Prettier",
+    ],
+  },
+  {
+    title: "Backend Development",
+    items: [
+      "C#",
+      "ASP.NET Core",
+      "Node.js",
+      "FastAPI",
+      "PHP",
+      "RestAPI",
+      "WebSocket",
+      "JWT",
+      "MS SQL",
+      "MySQL",
+    ],
+  },
   { title: "Security | Identity", items: ["JWT", "OAuth 2.0"] },
-  { title: "DevOps | Cloud", items: ["Azure", "Cloudflare", "Github Actions", "GitLab CI"] },
+  {
+    title: "DevOps | Cloud",
+    items: ["Azure", "Cloudflare", "Github Actions", "GitLab CI"],
+  },
   { title: "CMS & No-Code Platforms", items: ["WordPress", "Odoo", "n8n"] },
   { title: "AI", items: ["OpenAI", "Codex", "Anthropic", "Claude Code"] },
-  { title: "Developer Tools", items: ["Git", "Github", "GitLab", "VS Code", "Visual Studio", "SQL Server Management Studio", "Jasper Studio", "Jira", "Lark", "Teams"] },
-]
+  {
+    title: "Developer Tools",
+    items: [
+      "Git",
+      "Github",
+      "GitLab",
+      "VS Code",
+      "Visual Studio",
+      "SQL Server Management Studio",
+      "Jasper Studio",
+      "Jira",
+      "Lark",
+      "Teams",
+    ],
+  },
+];
