@@ -1,11 +1,11 @@
-import { asset } from "@/lib/asset"
-import { profile } from "@/data/profile"
-import { cn } from "@/lib/utils"
+import { asset } from "@/lib/asset";
+import { profile } from "@/data/profile";
+import { cn } from "@/lib/utils";
 
 type BrandProps = {
-  className?: string
-  onClick?: () => void
-}
+  className?: string;
+  onClick?: () => void;
+};
 
 export function Brand({ className, onClick }: BrandProps) {
   return (
@@ -17,17 +17,17 @@ export function Brand({ className, onClick }: BrandProps) {
     >
       <span className="brand-mark">
         <img
-          src={asset("/me.jpg")}
+          src={asset("/Logo.png")}
           alt=""
-          width={40}
-          height={40}
+          width={50}
+          height={50}
           className="size-full object-cover"
         />
       </span>
-      <span className="brand-text">
+      {/* <span className="brand-text">
         <span className="brand-name">{profile.name}</span>
         <span className="brand-role">{profile.shortRole}</span>
-      </span>
+      </span> */}
     </a>
-  )
+  );
 }
