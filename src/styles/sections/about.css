@@ -32,14 +32,6 @@
   color: var(--brand);
 }
 
-.about-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
 .about-education {
   margin-top: 2.5rem;
 }

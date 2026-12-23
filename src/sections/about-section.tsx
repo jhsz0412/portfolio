@@ -1,25 +1,17 @@
-import {
-  CircleCheck,
-  Download,
-  GraduationCap,
-  MapPin,
-} from "lucide-react"
-import { Section } from "@/components/layout/section"
-import { SectionHeading } from "@/components/layout/section-heading"
-import { SocialLinks } from "@/components/common/social-links"
-import { TechBadge } from "@/components/common/tech-badge"
-import { Badge } from "@/components/ui"
-import { buttonVariants } from "@/components/ui/button"
-import { education, experiences } from "@/data/experiences"
-import { profile } from "@/data/profile"
-import { asset } from "@/lib/asset"
-import { cn } from "@/lib/utils"
+import { CircleCheck, GraduationCap, MapPin } from "lucide-react";
+import { Section } from "@/components/layout/section";
+import { SectionHeading } from "@/components/layout/section-heading";
+import { TechBadge } from "@/components/common/tech-badge";
+import { Badge } from "@/components/ui";
+import { education, experiences } from "@/data/experiences";
+import { profile } from "@/data/profile";
+import { asset } from "@/lib/asset";
 
 const focusAreas = [
   "Full-stack web applications",
   "Business systems and automation",
   "API integrations and reporting",
-]
+];
 
 export function AboutSection() {
   return (
@@ -37,11 +29,58 @@ export function AboutSection() {
 
       <div className="about-grid">
         <div className="about-intro">
-          {profile.about.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+          <div
+            className="hero-visual"
+            data-aos="fade-left"
+            data-aos-delay="200"
+          >
+            <div className="hero-portrait-glow" aria-hidden="true" />
+            <div className="hero-portrait-frame">
+              <img
+                src={asset("/me_w_laptop.jpg")}
+                alt={`Portrait of ${profile.name}`}
+                width={960}
+                height={960}
+                decoding="async"
+                fetchPriority="high"
+                className="hero-portrait-image"
+              />
+              <div className="hero-portrait-overlay" aria-hidden="true" />
+              <div className="hero-portrait-caption">
+                <span className="hero-portrait-name">Hello👋</span>
+                <span className="hero-portrait-role">
+                  I'm a full-stack developer and technical consultant with
+                  experience across enterprise teams and freelance projects. I
+                  turn complex business requirements into clean, dependable
+                  software that people can use every day.
+                </span>
+              </div>
+            </div>
+
+            <div
+              className="hero-chip hero-chip--top"
+              data-aos="zoom-in"
+              data-aos-delay="400"
+            >
+              <TechBadge name="React" />
+            </div>
+            <div
+              className="hero-chip hero-chip--bottom"
+              data-aos="zoom-in"
+              data-aos-delay="450"
+            >
+              <TechBadge name="C#" />
+            </div>
+          </div>
+          <br />
+
+          {profile.about.map((paragraph, index) => (
+            <p key={paragraph} data-aos="fade-up" data-aos-delay={index * 60}>
+              {paragraph}
+            </p>
           ))}
 
-          <ul className="about-focus">
+          <ul className="about-focus" data-aos="fade-up" data-aos-delay="120">
             {focusAreas.map((area) => (
               <li key={area}>
                 <CircleCheck className="size-4 shrink-0" />
@@ -50,24 +89,8 @@ export function AboutSection() {
             ))}
           </ul>
 
-          <div className="about-actions">
-            <a
-              href={asset(profile.resume)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "h-10 gap-2 px-4 text-sm"
-              )}
-            >
-              <Download className="size-4" />
-              Download resume
-            </a>
-            <SocialLinks />
-          </div>
-
           <div className="about-education">
-            <h3>Education</h3>
+            <h3 data-aos="fade-up">Degree</h3>
             {education.map((item) => (
               <article
                 key={`${item.school}-${item.year}`}
@@ -93,7 +116,7 @@ export function AboutSection() {
         </div>
 
         <div className="about-experience">
-          <h3>Professional experience</h3>
+          <h3 data-aos="fade-up">Professional experience</h3>
           <ol className="timeline">
             {experiences.map((experience, index) => (
               <li
@@ -150,5 +173,5 @@ export function AboutSection() {
         </div>
       </div>
     </Section>
-  )
+  );
 }
