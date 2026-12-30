@@ -1,4 +1,4 @@
-import { Clock, Globe, Mail, MapPin, ShieldCheck } from "lucide-react"
+import { Globe, Mail, MapPin, ShieldCheck } from "lucide-react"
 import { Section } from "@/components/layout/section"
 import { SectionHeading } from "@/components/layout/section-heading"
 import { SocialLinks } from "@/components/common/social-links"
@@ -6,10 +6,6 @@ import { ContactForm } from "@/components/forms/contact-form"
 import { profile } from "@/data/profile"
 
 const workingPoints = [
-  {
-    icon: Clock,
-    text: "Replies within 1–2 business days",
-  },
   {
     icon: Globe,
     text: "Remote-friendly, based in Quezon City",
