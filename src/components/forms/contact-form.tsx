@@ -161,19 +161,14 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Button
-          type="submit"
-          disabled={status === "sending" || !token}
-          className="h-10 gap-2 px-5"
-        >
-          {status === "sending" ? "Sending..." : "Send message"}
-          <Send className="size-4" />
-        </Button>
-        <p className="text-xs text-muted-foreground">
-          Usually replies within 1–2 business days.
-        </p>
-      </div>
+      <Button
+        type="submit"
+        disabled={status === "sending" || !token}
+        className="h-10 gap-2 px-5 sm:justify-self-start"
+      >
+        {status === "sending" ? "Sending..." : "Send message"}
+        <Send className="size-4" />
+      </Button>
 
       <div aria-live="polite">
         {status === "success" && (
