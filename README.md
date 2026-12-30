@@ -74,6 +74,18 @@ npm run build
 
 This project is set up for a Vite production build and TypeScript compilation.
 
+Vercel serves the portfolio from the root. Use `npm run build -- --base /` and output directory `dist`. The default `npm run build` retains the `/portfolio/` base for GitHub Pages. Set `VITE_SITE_URL` to the public origin when using a custom domain so generated case studies contain absolute canonical and social image URLs. Vercel and the GitHub Pages workflow can infer their standard domains at build time.
+
+## Project case studies
+
+Add or edit entries in `src/data/projects.ts`. Each project has a stable slug, an industry from `projectIndustries`, a short card description, a technology list, and screenshots with titles, categories, and captions. Its shareable route is `/projects/<slug>/`, under the configured base path. The build generates an HTML entry for each slug with its own title and social metadata.
+
+- Add new industries to `projectIndustries` before assigning them to a project. The filter shows industries that have projects.
+- Add optional `caseStudy` fields only when the details can be verified. Architecture can describe layers in flow order, and business workflows can list their steps. Missing sections stay hidden.
+- Use `visibility` for public, private, or confidential availability and `status` for in-development, completed, or archived work. Set `featured` where appropriate.
+- Supply approved HTTPS links through `links`. Set `demoOnRequest` only when a demonstration is available by request. The button opens the existing contact section.
+- Publish only cleared screenshots. Remove identifying records, client details, credentials, and other sensitive information before adding screenshots to `public/`. The same published images are used in cards, galleries, and social previews.
+
 ---
 
 ## Status
