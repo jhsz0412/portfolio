@@ -85,6 +85,7 @@
   --brand: oklch(0.43 0.15 264);
   --brand-foreground: oklch(0.99 0 0);
   --brand-soft: oklch(0.94 0.03 264);
+  --card-hover-border: #007bea;
   --surface: oklch(0.968 0.008 264);
   --surface-elevated: oklch(1 0 0);
   --success: oklch(0.62 0.16 155);
@@ -140,6 +141,7 @@
   --brand: oklch(0.74 0.14 264);
   --brand-foreground: oklch(0.12 0.02 264);
   --brand-soft: oklch(0.25 0.06 264);
+  --card-hover-border: #32b8ff;
   --surface: oklch(0.17 0.027 264);
   --surface-elevated: oklch(0.205 0.032 264);
   --success: oklch(0.72 0.17 155);
