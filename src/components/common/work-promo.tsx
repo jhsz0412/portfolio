@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Phone, X } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { asset } from "@/lib/asset"
 
 const dismissalKey = "portfolio-work-promo-dismissed"
 const phoneNumber = "09167104980"
@@ -18,6 +19,41 @@ export function WorkPromo() {
     const timer = window.setTimeout(() => setVisible(true), 900)
     return () => window.clearTimeout(timer)
   }, [])
+
+  useEffect(() => {
+    if (!visible) return
+
+    const audio = new Audio(asset("/work-promo.wav"))
+    let disposed = false
+    let retryDeadline: number | undefined
+
+    function stopRetrying() {
+      window.clearTimeout(retryDeadline)
+      window.removeEventListener("click", playAfterInteraction, true)
+      window.removeEventListener("keydown", playAfterInteraction, true)
+    }
+
+    function playAfterInteraction(event: Event) {
+      if (event instanceof KeyboardEvent && event.key !== "Enter" && event.key !== " ") return
+      stopRetrying()
+      if (event.target instanceof Element && event.target.closest("[data-dismiss-work-promo]")) return
+      void audio.play().catch(() => {})
+    }
+
+    void audio.play().catch((error: unknown) => {
+      if (disposed || !(error instanceof DOMException) || error.name !== "NotAllowedError") return
+
+      window.addEventListener("click", playAfterInteraction, true)
+      window.addEventListener("keydown", playAfterInteraction, true)
+      retryDeadline = window.setTimeout(stopRetrying, 2000)
+    })
+
+    return () => {
+      disposed = true
+      stopRetrying()
+      audio.pause()
+    }
+  }, [visible])
 
   function dismiss() {
     setVisible(false)
@@ -43,6 +79,7 @@ export function WorkPromo() {
           size="icon-lg"
           className="-me-1 text-muted-foreground"
           aria-label="Dismiss work promotion"
+          data-dismiss-work-promo
           onClick={dismiss}
         >
           <X className="size-4" aria-hidden="true" />
