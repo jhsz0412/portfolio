@@ -132,14 +132,6 @@
   line-height: 1.6;
 }
 
-.hero-role-sub {
-  margin-top: 0.3rem;
-  color: var(--muted-foreground);
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-
 .hero-summary {
   max-width: 38rem;
   margin-top: 1.25rem;
@@ -169,10 +161,6 @@
 
 .hero-resume:hover {
   color: var(--brand);
-}
-
-.hero-socials {
-  margin-top: 1.75rem;
 }
 
 .hero-visual {

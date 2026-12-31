@@ -1,6 +1,5 @@
 import { ArrowDown, ArrowRight, Download, Sparkles } from "lucide-react";
 import { Section } from "@/components/layout/section";
-import { SocialLinks } from "@/components/common/social-links";
 import { TechBadge } from "@/components/common/tech-badge";
 import { Typewriter } from "@/components/typewriter";
 import { buttonVariants } from "@/components/ui/button";
@@ -38,10 +37,6 @@ export function HeroSection() {
             <Typewriter text={profile.shortRole} speed={80} />
           </p>
 
-          <p className="hero-role-sub" data-aos="fade-up" data-aos-delay="150">
-            · Freelance Web Developer
-          </p>
-
           <p className="hero-summary" data-aos="fade-up" data-aos-delay="200">
             {profile.summary}
           </p>
@@ -77,10 +72,6 @@ export function HeroSection() {
               Download CV
             </a>
           </div>
-
-          <div data-aos="fade-up" data-aos-delay="300">
-            <SocialLinks className="hero-socials" />
-          </div>
         </div>
 
         <div className="hero-visual" data-aos="fade-left" data-aos-delay="200">
@@ -98,7 +89,7 @@ export function HeroSection() {
             <div className="hero-portrait-overlay" aria-hidden="true" />
             <div className="hero-portrait-caption">
               <span className="hero-portrait-name">Hello👋</span>
-              <span className="hero-portrait-role">{profile.shortRole}</span>
+              <span className="hero-portrait-role">How can I help you?</span>
             </div>
           </div>
 

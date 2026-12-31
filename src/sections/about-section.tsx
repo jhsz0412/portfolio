@@ -52,7 +52,7 @@ export function AboutSection() {
                   I'm a full-stack developer and technical consultant with
                   experience across enterprise teams and freelance projects. I
                   turn complex business requirements into clean, dependable
-                  software that people can use every day.
+                  software.
                 </span>
               </div>
             </div>
