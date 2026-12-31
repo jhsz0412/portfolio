@@ -22,7 +22,6 @@ export type Service = {
 };
 
 export type Experience = {
-  company: string;
   type: string;
   position: string;
   period: string;
@@ -35,15 +34,59 @@ export type Experience = {
 export type ProjectLink = {
   live?: string;
   repo?: string;
+  frontendRepo?: string;
+  backendRepo?: string;
+  demo?: string;
+  documentation?: string;
+};
+
+export type ProjectScreenshot = {
+  src: string;
+  title: string;
+  category: string;
+  caption: string;
+};
+
+export type CaseStudyItem = {
+  title: string;
+  description: string;
+};
+
+export type ProjectCaseStudy = {
+  overview?: string;
+  objectives?: string[];
+  users?: string[];
+  businessChallenges?: string[];
+  solution?: string;
+  features?: CaseStudyItem[];
+  modules?: CaseStudyItem[];
+  workflows?: { title: string; description?: string; steps: string[] }[];
+  architecture?: { description: string; layers?: CaseStudyItem[] };
+  technology?: Partial<Record<"frontend" | "backend" | "database" | "infrastructure" | "tools", CaseStudyItem[]>>;
+  engineering?: string[];
+  security?: string[];
+  challenges?: { challenge: string; solution: string }[];
+  contributions?: string[];
+  businessValue?: string[];
 };
 
 export type Project = {
+  slug: string;
   title: string;
   description: string;
-  images: string[];
+  industry: string;
+  images: ProjectScreenshot[];
   tech: string[];
   category?: string;
+  type?: string;
+  role?: string;
+  timeline?: string;
+  visibility?: "public" | "private" | "confidential";
+  status?: "in-development" | "completed" | "archived";
+  featured?: boolean;
+  demoOnRequest?: boolean;
   links?: ProjectLink;
+  caseStudy?: ProjectCaseStudy;
 };
 
 export type Education = {

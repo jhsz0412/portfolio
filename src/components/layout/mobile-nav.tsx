@@ -8,11 +8,12 @@ import { cn } from "@/lib/utils"
 
 type MobileNavProps = {
   open: boolean
-  activeId: string
+  activeId?: string
   onClose: () => void
+  homePath?: string
 }
 
-export function MobileNav({ open, activeId, onClose }: MobileNavProps) {
+export function MobileNav({ open, activeId, onClose, homePath = "" }: MobileNavProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   useBodyScrollLock(open)
 
@@ -77,7 +78,7 @@ export function MobileNav({ open, activeId, onClose }: MobileNavProps) {
             {navItems.map((item) => (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={`${homePath}#${item.id}`}
                 onClick={onClose}
                 className={cn(
                   "mobile-nav-link",

@@ -1,11 +1,12 @@
 .cursor-glow {
+  --cursor-glow-size: 16rem;
   position: fixed;
   top: 0;
   left: 0;
   z-index: 30;
-  width: 26rem;
-  height: 26rem;
-  margin: -13rem 0 0 -13rem;
+  width: var(--cursor-glow-size);
+  height: var(--cursor-glow-size);
+  translate: -50% -50%;
   border-radius: 9999px;
   background: radial-gradient(
     circle,

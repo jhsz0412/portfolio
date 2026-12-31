@@ -4,17 +4,18 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type DesktopNavProps = {
-  activeId: string;
+  activeId?: string;
+  homePath?: string;
 };
 
-export function DesktopNav({ activeId }: DesktopNavProps) {
+export function DesktopNav({ activeId, homePath = "" }: DesktopNavProps) {
   return (
     <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
       {navItems.map((item) =>
         item.cta ? (
           <a
             key={item.id}
-            href={`#${item.id}`}
+            href={`${homePath}#${item.id}`}
             className={cn(
               buttonVariants({ size: "lg" }),
               "ml-2 h-9 gap-2 px-4 text-xs",
@@ -26,7 +27,7 @@ export function DesktopNav({ activeId }: DesktopNavProps) {
         ) : (
           <a
             key={item.id}
-            href={`#${item.id}`}
+            href={`${homePath}#${item.id}`}
             className="nav-link"
             data-active={activeId === item.id}
             aria-current={activeId === item.id ? "true" : undefined}

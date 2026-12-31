@@ -5,12 +5,13 @@ import { cn } from "@/lib/utils";
 type BrandProps = {
   className?: string;
   onClick?: () => void;
+  href?: string;
 };
 
-export function Brand({ className, onClick }: BrandProps) {
+export function Brand({ className, onClick, href = "#home" }: BrandProps) {
   return (
     <a
-      href="#home"
+      href={href}
       onClick={onClick}
       className={cn("brand group", className)}
       aria-label={`${profile.name} — back to top`}

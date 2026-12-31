@@ -18,11 +18,12 @@ export function Typewriter({ text, speed = 100, className }: TypewriterProps) {
   return (
     <span className={`relative inline-block ${className ?? ""}`} aria-label={text}>
       <span className="invisible" aria-hidden="true">
-        {text}
+        {text}{"\u00a0|"}
       </span>
-      <span className="absolute left-0 top-0 whitespace-nowrap text-left" aria-hidden="true">
+      <span className="absolute inset-x-0 top-0" aria-hidden="true">
         {text.slice(0, count)}
-        <span className="animate-pulse">|</span>
+        {"\u00a0"}
+        <span className="typewriter-cursor">|</span>
       </span>
     </span>
   )

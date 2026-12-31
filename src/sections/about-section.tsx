@@ -52,7 +52,7 @@ export function AboutSection() {
                   I'm a full-stack developer and technical consultant with
                   experience across enterprise teams and freelance projects. I
                   turn complex business requirements into clean, dependable
-                  software that people can use every day.
+                  software.
                 </span>
               </div>
             </div>
@@ -120,7 +120,7 @@ export function AboutSection() {
           <ol className="timeline">
             {experiences.map((experience, index) => (
               <li
-                key={`${experience.company}-${experience.period}`}
+                key={`${experience.position}-${experience.period}`}
                 className="timeline-item"
                 data-aos="fade-up"
                 data-aos-delay={(index % 2) * 80}
@@ -133,9 +133,7 @@ export function AboutSection() {
                   <div className="timeline-card-header">
                     <div>
                       <h4>{experience.position}</h4>
-                      <p className="timeline-company">
-                        {experience.company}
-                        <span aria-hidden="true"> · </span>
+                      <p className="timeline-employment-type">
                         {experience.type}
                       </p>
                     </div>

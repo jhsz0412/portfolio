@@ -2,7 +2,6 @@ import type { Experience, Education } from "./types"
 
 export const experiences: Experience[] = [
   {
-    company: "Direc Business Technologies Inc",
     type: "Full-Time",
     position: "HRS Technical Consultant",
     period: "Apr 2026 – Sep 2026",
@@ -13,7 +12,6 @@ export const experiences: Experience[] = [
     skills: ["Python", "Odoo ERP", "Jasper Studio", "Linux Ubuntu"],
   },
   {
-    company: "iEminence Inc",
     type: "Full-Time",
     position: "Technical Consultant",
     period: "Jun 2025 – Feb 2026",
@@ -24,7 +22,6 @@ export const experiences: Experience[] = [
     skills: ["C#", "ASP.NET Core Web API", "REST API", "React JS"],
   },
   {
-    company: "iEminence Inc",
     type: "Internship",
     position: "Frontend Developer",
     period: "Oct 2024 – Feb 2025",
@@ -35,7 +32,6 @@ export const experiences: Experience[] = [
     skills: ["React JS", "Figma", "HTML", "CSS", "JavaScript", "REST API"],
   },
     {
-    company: "Self Employed",
     type: "Freelance",
     position: "Fullstack Web Developer",
     period: "Jan 2024 – Jul 2025",

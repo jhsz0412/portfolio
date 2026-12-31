@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react"
-import type { SectionId } from "@/data/types"
 
-export function useActiveSection(ids: SectionId[]) {
-  const [activeId, setActiveId] = useState<SectionId>(ids[0])
+export function useActiveSection<Id extends string>(ids: readonly Id[]) {
+  const [activeId, setActiveId] = useState<Id | undefined>(ids[0])
 
   useEffect(() => {
     let frame = 0

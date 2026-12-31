@@ -12,7 +12,7 @@
 }
 
 .project-card:hover {
-  border-color: color-mix(in oklch, var(--brand) 30%, var(--border));
+  border-color: var(--card-hover-border);
   box-shadow: var(--shadow-card);
   transform: translateY(-4px);
 }

@@ -10,10 +10,15 @@ import { sectionIds } from "@/data/navigation";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { useScrolled } from "@/hooks/use-scrolled";
 import { cn } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 
-export function SiteHeader() {
+const noSections: string[] = [];
+
+export function SiteHeader({ projectPage = false }: { projectPage?: boolean }) {
   const scrolled = useScrolled();
-  const activeId = useActiveSection(sectionIds);
+  const homeActiveId = useActiveSection(projectPage ? noSections : sectionIds);
+  const activeId = projectPage ? "projects" : homeActiveId;
+  const homePath = projectPage ? asset("/") : "";
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
@@ -36,10 +41,10 @@ export function SiteHeader() {
       )}
     >
       <div className="site-header-inner">
-        <Brand onClick={closeMenu} />
+        <Brand onClick={closeMenu} href={`${homePath}#home`} />
 
         <div className="flex items-center gap-2">
-          <DesktopNav activeId={activeId} />
+          <DesktopNav activeId={activeId} homePath={homePath} />
           <ModeToggle />
           <Button
             id="mobile-menu-trigger"
@@ -59,7 +64,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <MobileNav open={menuOpen} activeId={activeId} onClose={closeMenu} />
+      <MobileNav open={menuOpen} activeId={activeId} onClose={closeMenu} homePath={homePath} />
       <ScrollProgress />
     </header>
   );

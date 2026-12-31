@@ -71,7 +71,7 @@
 }
 
 .tech-group:hover {
-  border-color: color-mix(in oklch, var(--brand) 25%, var(--border));
+  border-color: var(--card-hover-border);
   box-shadow: var(--shadow-card);
 }
 
@@ -103,6 +103,20 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+}
+
+.tech-item {
+  display: inline-flex;
+}
+
+@media (hover: hover) {
+  .tech-item > * {
+    transition: translate 180ms ease-out;
+  }
+
+  .tech-item:hover > * {
+    translate: 0 -3px;
+  }
 }
 
 @media (min-width: 640px) {
