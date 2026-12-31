@@ -119,6 +119,16 @@
 .project-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
   padding-top: 0.25rem;
+}
+
+.project-body > .project-links {
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.project-body > .project-tech + .project-links {
+  margin-top: 0;
 }

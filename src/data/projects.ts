@@ -16,6 +16,11 @@ export const projects = [
     category: "Enterprise Operations",
     type: "Web application",
     role: "System design and development",
+    links: {
+      live: "https://cgsd-centralwarehouse.pages.dev/",
+      backendRepo: "https://github.com/jhsz0412/api_inventory",
+      frontendRepo: "https://github.com/jhsz0412/ui_inventory",
+    },
     images: [
       { src: "/inventory/login.jpg", title: "Sign-in screen", category: "Access", caption: "Entry screen for the inventory platform." },
       { src: "/inventory/warehouse-dashboard.jpg", title: "Warehouse dashboard", category: "Reporting", caption: "Stock activity and inventory analytics in one view." },
