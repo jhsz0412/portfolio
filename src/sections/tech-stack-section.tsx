@@ -35,19 +35,21 @@ export function TechStackSection() {
           {Array.from({ length: 4 }, (_, copy) => (
             <div className="logo-marquee-group" key={copy}>
               {marqueeTech.map((name) => (
-                <span key={name} className="logo-marquee-item">
-                  {iconHelper[name] && (
-                    <img
-                      src={iconHelper[name]}
-                      alt=""
-                      decoding="async"
-                      className={cn(
-                        "size-5 object-contain",
-                        invertOnDark.has(name) && "dark:invert",
-                      )}
-                    />
-                  )}
-                  {name}
+                <span key={name} className="tech-item">
+                  <span className="logo-marquee-item">
+                    {iconHelper[name] && (
+                      <img
+                        src={iconHelper[name]}
+                        alt=""
+                        decoding="async"
+                        className={cn(
+                          "size-5 object-contain",
+                          invertOnDark.has(name) && "dark:invert",
+                        )}
+                      />
+                    )}
+                    {name}
+                  </span>
                 </span>
               ))}
             </div>
@@ -69,7 +71,9 @@ export function TechStackSection() {
             </div>
             <div className="tech-group-items">
               {group.items.map((item) => (
-                <TechBadge key={item} name={item} variant="outline" />
+                <span key={item} className="tech-item">
+                  <TechBadge name={item} variant="outline" />
+                </span>
               ))}
             </div>
           </article>
