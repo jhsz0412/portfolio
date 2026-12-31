@@ -2,6 +2,16 @@
   padding-block: clamp(2rem, 5vw, 4.5rem);
 }
 
+.case-study-enter {
+  animation: fade-in 360ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study-enter {
+    animation-duration: 180ms !important;
+  }
+}
+
 .case-breadcrumbs,
 .case-breadcrumbs li,
 .case-back-link {

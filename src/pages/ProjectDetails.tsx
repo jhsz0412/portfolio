@@ -62,7 +62,7 @@ function CaseStudy({ project, previous, next }: { project: Project; previous?: P
   const activeSection = useActiveSection(sectionIds)
 
   return (
-    <>
+    <div className="case-study-enter">
       <header className="case-header">
         <p className="section-eyebrow"><span className="section-eyebrow-dot" aria-hidden="true" />{getProjectIndustry(project.industry)}</p>
         <h1 className="section-title">{project.title}</h1>
@@ -122,6 +122,6 @@ function CaseStudy({ project, previous, next }: { project: Project; previous?: P
           )}
         </div>
       </div>
-    </>
+    </div>
   )
 }
