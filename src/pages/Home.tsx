@@ -23,6 +23,7 @@ export default function Home() {
 
       <main id="main-content" className="site-main">
         <HeroSection />
+        <WorkPromo />
         <AboutSection />
         <ServicesSection />
         <ProjectsSection />
@@ -31,7 +32,6 @@ export default function Home() {
       </main>
 
       <SiteFooter />
-      <WorkPromo />
       <ScrollToTop />
     </div>
   );

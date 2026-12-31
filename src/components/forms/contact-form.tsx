@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import HCaptcha from "@hcaptcha/react-hcaptcha"
 import { CircleAlert, CircleCheck, Send } from "lucide-react"
 import { Button, Input, Label, Textarea } from "@/components/ui"
@@ -7,15 +7,30 @@ import { useTheme } from "@/components/use-theme"
 type Status = "idle" | "sending" | "success" | "error"
 
 const COOLDOWN_MS = 60_000
+const COMPACT_CAPTCHA_QUERY = "(max-width: 395px)"
 
 export function ContactForm() {
   const { theme } = useTheme()
   const [form, setForm] = useState({ name: "", email: "", message: "" })
   const [honeypot, setHoneypot] = useState("")
   const [token, setToken] = useState("")
+  const [compactCaptcha, setCompactCaptcha] = useState(
+    () => window.matchMedia(COMPACT_CAPTCHA_QUERY).matches
+  )
   const [status, setStatus] = useState<Status>("idle")
   const [error, setError] = useState("")
   const captchaRef = useRef<HCaptcha>(null)
+
+  useEffect(() => {
+    const query = window.matchMedia(COMPACT_CAPTCHA_QUERY)
+    const handleChange = (event: MediaQueryListEvent) => {
+      setCompactCaptcha(event.matches)
+      setToken("")
+    }
+
+    query.addEventListener("change", handleChange)
+    return () => query.removeEventListener("change", handleChange)
+  }, [])
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -156,6 +171,7 @@ export function ContactForm() {
           sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"
           reCaptchaCompat={false}
           theme={captchaTheme}
+          size={compactCaptcha ? "compact" : "normal"}
           onVerify={setToken}
           onExpire={() => setToken("")}
         />

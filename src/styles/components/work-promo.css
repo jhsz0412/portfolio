@@ -22,6 +22,17 @@
   }
 }
 
+@media (max-width: 479px) and (max-height: 760px),
+  (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .work-promo {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    max-height: none;
+    margin-inline: var(--container-pad);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .work-promo {
     animation: work-promo-enter 240ms ease-out both;
