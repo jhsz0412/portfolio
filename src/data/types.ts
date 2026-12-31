@@ -22,7 +22,6 @@ export type Service = {
 };
 
 export type Experience = {
-  company: string;
   type: string;
   position: string;
   period: string;
